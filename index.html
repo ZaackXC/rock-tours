@@ -60,7 +60,7 @@ section { padding: clamp(56px, 8vw, 104px) var(--gutter); }
 #stage { background: var(--navy); color: var(--white); }
 .film { overflow: hidden; }
 .film img { display: block; width: 100%; height: 36vh; object-fit: cover; object-position: 62% 60%; }
-.veil, .hint { display: none; }
+.veil { display: none; }
 .scene { position: relative; padding: 48px var(--gutter); }
 .scene > div { position: relative; max-width: 480px; }
 .scene + .scene { background: var(--teal); }
@@ -85,7 +85,6 @@ section { padding: clamp(56px, 8vw, 104px) var(--gutter); }
 .cine .veil { display: block; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--navy) 90%, transparent), color-mix(in srgb, var(--navy) 62%, transparent) 34%, transparent 58%); }
 .cine .scene, .cine .scene + .scene { position: absolute; inset: auto 0 0 0; padding: 0 var(--gutter) clamp(40px, 10vh, 104px); background: none; }
 .cine .scene + .scene { opacity: 0; visibility: hidden; }
-.cine .hint { display: block; position: absolute; right: var(--gutter); bottom: clamp(24px, 4vh, 44px); font-weight: 600; }
 /* Les voitures */
 @property --bg { syntax: '<color>'; inherits: true; initial-value: #0b2941; }
 @property --fg { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
@@ -197,7 +196,6 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
   .film img { object-position: 84% 56%; }
   #photo, #morph { width: 100%; height: auto; border-radius: 0; }
   .cine .veil { background: linear-gradient(to top, var(--navy) 42%, transparent 62%); }
-  .hint { display: none !important; }
   .scene p { font-size: 17px; margin: 14px 0 22px; }
   #modele { font-size: 19vw; top: 4%; }
   #vitrine { height: calc(56.25vw + 76px); }
@@ -289,7 +287,6 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
         <a class="btn" href="#voitures">Choisir ma voiture</a>
       </div>
     </div>
-    <p class="hint" id="hint" aria-hidden="true">Faites défiler</p>
   </div>
 </div>
 
@@ -609,7 +606,6 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
         s.style.visibility = o ? 'visible' : 'hidden';
         s.style.transform = `translateY(${(n - k) * 60}px)`;
       });
-      $('hint').style.opacity = Math.max(0, 1 - k * 4);
     };
     // Image doublée en miroir : elle se répète sans raccord visible
     const bande = (im, y, h) => {
