@@ -6,6 +6,19 @@
 <meta name="description" content="Rock Tours, location de voiture à Rabat avec livraison à l'aéroport. Choisissez votre voiture et réservez en ligne.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="images/logo.png">
+<link rel="icon" sizes="512x512" href="images/icone.png">
+<link rel="apple-touch-icon" href="images/icone.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rock Tours">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://zaackxc.github.io/rock-tours/">
+<meta property="og:title" content="Rock Tours, location de voiture à Rabat">
+<meta property="og:description" content="Choisissez votre voiture et réservez en ligne. Livraison aux aéroports de Rabat et de Casablanca.">
+<meta property="og:image" content="https://zaackxc.github.io/rock-tours/images/partage.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("cine");
 /* Contenu modifiable : fichiers du dossier data, changés depuis l’administration */
@@ -222,6 +235,11 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
   #cars img { margin-bottom: 6px; }
   #cars b { font-size: 16px; }
 }
+/* Tablette debout : comme sur téléphone, le texte passe sous la voiture */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .cine .film { bottom: auto; height: 62%; }
+  .cine .veil { background: linear-gradient(to top, var(--navy) 38%, transparent 56%); }
+}
 @media (max-width: 560px) {
   .brand { font-size: 16px; gap: 8px; }
   .brand img { width: 44px; height: 38px; }
@@ -400,6 +418,7 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
     const lisse = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
     let k = 0, dist = 0, vite = 1500, entree = 0, avant = 0, visible = true, img = null, raf = 0;
 
+    const TEL = matchMedia('(max-width: 760px), (max-width: 1100px) and (orientation: portrait)');
     const goal = () => Math.max(0, Math.min(1, stage.offsetTop / (story.offsetHeight - stage.offsetHeight))) * (PLANS.length - 1);
     const textes = () => {
       scenes.forEach((s, n) => {
@@ -425,7 +444,7 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
       g.fillStyle = d; g.fillRect(-1, -1, 2, 2); g.restore();
     };
     const dessiner = now => {
-      const dpr = Math.min(devicePixelRatio || 1, 1.5), w = cv.clientWidth, h = cv.clientHeight, tel = w <= 760 ? 1 : 0;
+      const dpr = Math.min(devicePixelRatio || 1, 1.5), w = cv.clientWidth, h = cv.clientHeight, tel = TEL.matches ? 1 : 0;
       if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
       const i = Math.min(PLANS.length - 2, Math.floor(k)), e = lisse(0, 1, k - i);
       const [cx, z] = PLANS[i][tel].map((a, n) => a + (PLANS[i + 1][tel][n] - a) * e);
