@@ -97,20 +97,6 @@
         "agence"
       ],
       "visible": true
-    },
-    {
-      "nom": "TEST",
-      "prix": 100,
-      "photo": "images/voitures/photo-test-ete.jpg",
-      "places": 5,
-      "boite": "Manuelle",
-      "carburant": "Diesel",
-      "lieux": [
-        "rabat",
-        "casa",
-        "agence"
-      ],
-      "visible": false
     }
   ]
 }
