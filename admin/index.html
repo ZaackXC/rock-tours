@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Administration, Rock Tours</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<style>
+/* Hallmark · custom · mêmes couleurs que le site Rock Tours */
+:root {
+  color-scheme: light;
+  --navy: #0b2941;
+  --teal: #14626c;
+  --teal-deep: #114250;
+  --grey: #404a53;
+  --line: #cdd6d9;
+  --white: #ffffff;
+  --font: "Montserrat", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--white); color: var(--navy); font: 17px/1.55 var(--font); }
+main { max-width: 680px; margin: 0 auto; padding: 32px 20px 72px; }
+img { display: block; width: 74px; height: 64px; }
+h1, h2 { line-height: 1.15; font-weight: 700; overflow-wrap: break-word; }
+h1 { margin: 28px 0 12px; font-size: clamp(28px, 6vw, 38px); }
+h2 { margin: 0 0 8px; font-size: 21px; }
+p { margin: 0 0 16px; }
+section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+ol { margin: 0; padding-left: 1.3em; }
+li { margin-bottom: 6px; }
+a { color: var(--teal); }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 12px 26px; border-radius: 6px; background: var(--teal); color: var(--white); font-weight: 600; text-decoration: none; }
+.btn:hover { background: var(--teal-deep); }
+.btn:active { transform: translateY(1px); }
+.aide { color: var(--grey); font-size: 16px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-bottom: 12px; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../images/logo.png" alt="Rock Tours">
+  <h1>Modifier le site</h1>
+  <p>Changez les voitures, les prix, les photos, les horaires et les textes.</p>
+  <p class="actions"><a class="btn" href="https://app.pagescms.org/ZaackXC/rock-tours/main">Ouvrir l’administration</a><a href="../">Voir le site</a></p>
+  <p class="aide">Connectez-vous avec l’adresse e-mail qui a reçu l’invitation.</p>
+
+  <section>
+    <h2>Changer un prix</h2>
+    <ol>
+      <li>Ouvrez « Voitures et prix ».</li>
+      <li>Cliquez sur la voiture et changez le prix.</li>
+      <li>Cliquez sur « Save » (enregistrer).</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Ajouter une voiture</h2>
+    <ol>
+      <li>Ouvrez « Voitures et prix ».</li>
+      <li>En bas de la liste, cliquez sur « Add item » (ajouter).</li>
+      <li>Écrivez le nom et le prix, puis choisissez une photo horizontale.</li>
+      <li>Cliquez sur « Save ».</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Cacher une voiture</h2>
+    <p>Ouvrez la voiture, désactivez « Afficher sur le site », puis cliquez sur « Save ». Vous pourrez la remettre plus tard.</p>
+  </section>
+
+  <section>
+    <h2>Quand le site change-t-il ?</h2>
+    <p>Une à deux minutes après « Save ». Rechargez la page du site pour voir le résultat.</p>
+  </section>
+</main>
+</body>
+</html>
