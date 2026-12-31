@@ -72,7 +72,6 @@ nav a:hover { color: var(--teal); text-decoration: underline; text-underline-off
 
 section { padding: clamp(56px, 8vw, 104px) var(--gutter); }
 .note { margin-top: 12px; color: var(--grey); }
-.giant { font-weight: 800; line-height: .8; letter-spacing: -.03em; white-space: nowrap; }
 
 /* Le film : sans animation, l'image puis les scènes l'une sous l'autre */
 #story { position: relative; }
@@ -104,40 +103,31 @@ section { padding: clamp(56px, 8vw, 104px) var(--gutter); }
 .cine .veil { display: block; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--navy) 90%, transparent), color-mix(in srgb, var(--navy) 62%, transparent) 34%, transparent 58%); }
 .cine .scene, .cine .scene + .scene { position: absolute; inset: auto 0 0 0; padding: 0 var(--gutter) clamp(40px, 10vh, 104px); background: none; }
 .cine .scene + .scene { opacity: 0; visibility: hidden; }
-/* Les voitures */
-@property --bg { syntax: '<color>'; inherits: true; initial-value: #0b2941; }
-@property --fg { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-#voitures { padding: 0; margin-top: -1px; }
-#garage { --bg: var(--navy); --fg: var(--white); position: relative; background: var(--bg); color: var(--fg); transition: --bg .8s, --fg .8s; overflow: hidden; }
-#garage h2 { position: relative; padding: 24px var(--gutter) 22px; font-size: clamp(22px, 2.4vw, 28px); }
-#vitrine { height: clamp(300px, 56svh, 620px); position: relative; touch-action: pan-y; cursor: grab; }
-#vitrine:active { cursor: grabbing; }
-#modele { position: absolute; left: 50%; top: 1%; transform: translateX(-50%); font-size: min(15vw, 25vh); }
-#photo, #morph { position: absolute; inset: 0 0 auto; margin-inline: auto; width: auto; height: calc(100% - 28px); max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; pointer-events: none; }
-#vitrine > svg { position: absolute; left: 50%; bottom: 6%; width: min(80%, 620px); height: auto; transform: translateX(-50%); }
-.turn { position: absolute; top: 58%; width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--white); color: var(--navy); cursor: pointer; }
-.turn:hover { background: var(--teal); color: var(--white); }
-#prev { left: max(16px, calc(var(--gutter) - 4px)); }
-#next { right: max(16px, calc(var(--gutter) - 4px)); }
-.pick { display: grid; grid-template-columns: minmax(0, 1.5fr) auto auto; align-items: center; gap: 12px 40px; padding: 28px var(--gutter) 24px; }
-h3 { font-size: 26px; }
-.pick p { margin-top: 6px; color: var(--grey); }
-.price { white-space: nowrap; color: var(--grey); }
-.price b { font-size: 34px; color: var(--teal); }
-.pick .btn { min-width: 180px; min-height: 56px; }
-#cars { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0 var(--gutter); }
+/* Les voitures : une seule liste, sur le même bleu que la fin du film */
+#voitures { margin-top: -1px; padding-block: clamp(28px, 3.4vw, 48px) clamp(48px, 6vw, 80px); background: var(--navy); color: var(--white); }
+#cars { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: clamp(20px, 2.4vw, 32px); }
 /* Deux voitures par ligne ; la dernière, seule, est centrée */
 #cars li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); }
-.carte { display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; justify-content: space-between; gap: 2px 16px; height: 100%; padding: 12px; border-radius: 8px; background: var(--mist); font: 500 16px/1.35 var(--font); }
-.carte .btn { flex: 1 0 100%; margin-top: 12px; }
-#cars img, #cars svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
-#cars img { object-fit: cover; border-radius: 4px; margin-bottom: 10px; }
-#cars b, #cars span { padding-inline: 6px; }
-#cars b { font-size: 20px; }
-#cars span { color: var(--grey); }
-#voitures { padding-bottom: clamp(48px, 6vw, 80px); }
+.carte { display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; justify-content: space-between; gap: 4px 16px; height: 100%; padding: 12px; border-radius: 10px; background: var(--white); color: var(--navy); }
+.vue { flex: 1 0 100%; overflow: hidden; margin-bottom: 10px; border-radius: 6px; background: var(--mist); }
+.vue img, .vue svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.vue svg { padding: 8%; }
+.carte h3, .carte p { padding-inline: 6px; }
+.carte h3 { font-size: 22px; }
+.carte .infos { order: 1; flex: 1 0 100%; color: var(--grey); }
+.carte .prix { color: var(--grey); white-space: nowrap; }
+.prix b { font-size: 26px; line-height: 1.1; color: var(--teal); }
+.carte .btn { order: 2; flex: 1 0 100%; margin-top: 12px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vue img { transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+  .carte:hover .vue img { transform: scale(1.04); }
+}
 
-.panne { padding: 32px var(--gutter) 0; font-size: 18px; font-weight: 600; }
+.panne { margin-top: 24px; font-size: 18px; font-weight: 600; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .carte h3 { flex: 1 0 100%; }
+  .carte .infos { order: 0; }
+}
 
 /* Contact */
 #contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(40px, 7vw, 100px); }
@@ -179,11 +169,20 @@ figcaption small { display: block; font-size: 14px; font-weight: 500; color: var
 @keyframes arrive { from { opacity: .15; transform: translateY(44px); } }
 
 /* Réservation */
-dialog { width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 28px; border: 0; border-radius: 10px; color: var(--navy); overflow-y: auto; }
+dialog { width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 28px; border: 0; border-radius: 10px; color: var(--navy); overflow-y: auto; overscroll-behavior: contain; }
 dialog::backdrop { background: var(--navy); opacity: .72; }
-.head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 20px; }
-.head h2 { font-size: 26px; }
-.close { flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; border-radius: 6px; background: none; color: var(--navy); cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: ouvrir .38s cubic-bezier(.16, 1, .3, 1); }
+  dialog[open]::backdrop { animation: voile .3s ease-out; }
+}
+@keyframes ouvrir { from { opacity: 0; transform: translateY(28px); } }
+@keyframes voile { from { opacity: 0; } }
+.head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.head > div { flex: 1; }
+.head h2 { font-size: 24px; }
+.head p { margin-top: 4px; color: var(--grey); }
+.head img { flex: none; width: 112px; height: 63px; object-fit: cover; border-radius: 6px; }
+.close { flex: none; align-self: start; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; border-radius: 6px; background: none; color: var(--navy); cursor: pointer; }
 .close:hover { background: var(--mist); }
 form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
 .full { grid-column: 1 / -1; }
@@ -222,7 +221,6 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
   #contact { grid-template-columns: minmax(0, 1fr); }
   .cine .film { bottom: auto; height: 58%; }
   .film img { object-position: 84% 56%; }
-  #photo, #morph { width: 100%; height: auto; border-radius: 0; }
   .cine .veil { background: linear-gradient(to top, var(--navy) 42%, transparent 62%); }
   /* Petits écrans : le texte reste sous la voiture */
   .cine .scene, .cine .scene + .scene { padding-bottom: clamp(22px, min(10svh, 24svh - 100px), 104px); }
@@ -231,18 +229,16 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
   .scene p { font-size: clamp(16px, 2.6svh, 17px); line-height: 1.45; margin: min(14px, 1.8svh) 0 min(22px, 2.8svh); }
   .scene .tarifs { gap: 6px 24px; }
   .tarifs b { font-size: clamp(26px, 8vw, 32px); }
-  #modele { font-size: 19vw; top: 4%; }
-  #vitrine { height: calc(56.25vw + 76px); }
-  .turn { width: 48px; height: 48px; top: auto; bottom: 14px; }
-  .pick { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .price b { font-size: 26px; }
-  #cars { gap: 12px; }
+  #titreVoitures { font-size: clamp(21px, 6.4vw, 28px); }
+  #cars { gap: 12px; margin-inline: -8px; }
   #cars li:last-child:nth-child(odd) { width: calc(50% - 6px); }
-  .carte { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; padding: 6px; font-size: 15px; }
-  .carte .btn { flex: none; margin-top: auto; padding-inline: 8px; }
-  #cars span { margin-bottom: 10px; }
-  #cars img { margin-bottom: 6px; }
-  #cars b { font-size: 16px; }
+  .carte { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; padding: 6px; }
+  .vue { flex: none; margin-bottom: 6px; }
+  .carte h3 { font-size: 16px; line-height: 1.2; }
+  .carte .infos { order: 0; flex: none; font-size: 14px; line-height: 1.4; }
+  .carte .prix { margin-top: auto; padding-top: 4px; font-size: 15px; }
+  .prix b { font-size: 20px; }
+  .carte .btn { flex: none; margin-top: 6px; padding-inline: 8px; }
 }
 /* Tablette debout : comme sur téléphone, le texte passe sous la voiture */
 @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
@@ -284,25 +280,6 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
     <path fill="none" stroke="var(--glass)" stroke-width="3" stroke-linecap="round" d="M58 84C140 75 230 77 306 88"/>
     <use href="#wheel" x="72" y="92" width="48" height="48"/><use href="#wheel" x="280" y="92" width="48" height="48"/>
   </symbol>
-  <symbol id="berline" viewBox="20 10 360 134">
-    <path fill="var(--body)" d="M38 116C32 100 34 86 44 79L84 72C108 48 134 36 168 35H200C230 36 254 50 280 70C318 74 350 80 362 92C368 100 367 110 362 116H338A30 30 0 0 0 278 116H122A30 30 0 0 0 62 116Z"/>
-    <path fill="var(--glass)" d="M108 71C124 54 142 46 168 45H176V71ZM184 45H200C222 47 240 57 258 71H184ZM338 85L360 94L344 96Z"/>
-    <path fill="none" stroke="var(--glass)" stroke-width="3" stroke-linecap="round" d="M60 90C140 80 240 82 314 91"/>
-    <use href="#wheel" x="68" y="92" width="48" height="48"/><use href="#wheel" x="284" y="92" width="48" height="48"/>
-  </symbol>
-  <symbol id="suv" viewBox="20 10 360 134">
-    <path fill="none" stroke="var(--tyre)" stroke-width="4" stroke-linecap="round" d="M108 17H204"/>
-    <path fill="var(--body)" d="M40 110L42 72C44 62 50 58 60 56L84 30C90 24 100 22 112 22H206C226 23 240 34 262 58C306 60 340 66 352 78C358 88 358 100 354 110H338A33 33 0 0 0 272 110H128A33 33 0 0 0 62 110Z"/>
-    <path fill="var(--glass)" d="M82 56L100 36C103 33 106 32 112 32H146V56ZM154 32H204C216 33 226 42 240 56H154ZM326 72L350 80L332 84Z"/>
-    <path fill="none" stroke="var(--glass)" stroke-width="3" stroke-linecap="round" d="M62 74C140 68 230 68 300 76"/>
-    <use href="#wheel" x="68" y="86" width="54" height="54"/><use href="#wheel" x="278" y="86" width="54" height="54"/>
-  </symbol>
-  <symbol id="familiale" viewBox="20 10 360 134">
-    <path fill="var(--body)" d="M36 116L36 74C37 62 42 54 52 44C58 34 68 28 84 27H210C236 28 256 42 282 66C318 70 348 76 360 90C366 100 365 108 361 116H338A30 30 0 0 0 278 116H122A30 30 0 0 0 62 116Z"/>
-    <path fill="var(--glass)" d="M56 63L66 44C70 38 76 37 84 37H112V63ZM120 37H176V63H120ZM184 37H208C226 38 242 49 258 63H184ZM336 82L358 92L342 94Z"/>
-    <path fill="none" stroke="var(--glass)" stroke-width="3" stroke-linecap="round" d="M56 84C140 76 240 78 312 87"/>
-    <use href="#wheel" x="68" y="92" width="48" height="48"/><use href="#wheel" x="284" y="92" width="48" height="48"/>
-  </symbol>
 </svg>
 
 <header>
@@ -341,22 +318,7 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
 </div>
 
 <section id="voitures">
-  <div id="garage">
-    <h2 id="titreVoitures">Nos voitures disponibles</h2>
-    <div id="vitrine">
-      <p class="giant" id="modele" aria-hidden="true"></p>
-      <svg id="dessin" viewBox="0 0 360 134" aria-hidden="true" style="--body:var(--white);--glass:var(--navy);--tyre:var(--grey)"><use id="flatCar" width="360" height="134"/></svg>
-      <img id="photo" alt="" draggable="false" hidden>
-      <canvas id="morph" aria-hidden="true" hidden></canvas>
-      <button class="turn" id="prev" type="button" aria-label="Voiture précédente"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4L7 11l7 7"/></svg></button>
-      <button class="turn" id="next" type="button" aria-label="Voiture suivante"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l7 7-7 7"/></svg></button>
-    </div>
-  </div>
-  <div class="pick">
-    <div aria-live="polite"><h3 id="nom"></h3><p id="spec"></p><p id="where"></p></div>
-    <p class="price"><b id="prix"></b> / jour</p>
-    <button class="btn" id="reserver" type="button">Réserver</button>
-  </div>
+  <h2 id="titreVoitures">Nos voitures disponibles</h2>
   <ul id="cars"></ul>
 </section>
 
@@ -392,7 +354,8 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
 
 <dialog id="book" aria-labelledby="bookTitle">
   <div class="head">
-    <h2 id="bookTitle">Réserver</h2>
+    <img id="bookPhoto" alt="" hidden>
+    <div><h2 id="bookTitle">Réserver</h2><p id="bookPrix"></p></div>
     <button class="close" id="close" type="button" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
   </div>
   <form id="form" novalidate>
@@ -549,9 +512,9 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
       if (t < DUREE) return;
       if (!depart.y0) {
         depart.y0 = depart.fin;
-        const glisse = (id, dx, delay) => document.getElementById(id).animate([{ opacity: 0, transform: `translateX(${dx})` }, { opacity: 1, transform: 'none' }], { duration: 1300, delay, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)' });
-        glisse('photo', '-22%', 120);
-        glisse('titreVoitures', '-40px', 60);
+        const glisse = (el, dx, delay) => el.animate([{ opacity: 0, transform: `translateX(${dx})` }, { opacity: 1, transform: 'none' }], { duration: 1300, delay, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)' });
+        glisse(document.getElementById('titreVoitures'), '-40px', 60);
+        [...document.querySelectorAll('#cars li')].slice(0, 6).forEach((li, i) => glisse(li, '-18%', 140 + i * 90));
       }
       const p = Math.min(1, (t - DUREE) / ARRIVEE), but = L.getBoundingClientRect().top + scrollY - stageHaut();
       aller(depart.y0 + (but - depart.y0) * (1 - Math.pow(1 - p, 3)));
@@ -566,6 +529,7 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
       if (!img || scrollY > fin + 2) return;   // déjà plus bas : défilement normal
       e.preventDefault();
       depart = { t: 0, v0: vite, fin: Math.max(0, fin) };
+      for (const i of document.querySelectorAll('#cars img')) i.loading = 'eager';   // photos chargées pendant la scène
       for (const n of ['wheel', 'pointerdown', 'keydown']) addEventListener(n, reprendre, { passive: true });
       if (!raf) { avant = 0; raf = requestAnimationFrame(run); }
     });
@@ -611,8 +575,6 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
   const frDate = s => s.split('-').reverse().join('/');
   const nombre = x => Math.max(0, Number(x) || 0);
   const panne = texte => {
-    $('garage').hidden = true;
-    document.querySelector('.pick').hidden = true;
     $('cars').hidden = true;
     $('cars').insertAdjacentHTML('afterend', `<p class="panne">${texte}</p>`);
   };
@@ -651,189 +613,21 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
     const lieux = (v.lieux || []).filter(l => LIEUX[l]);
     return {
       nom: v.nom, prix: nombre(v.prix), places: nombre(v.places) || 5, boite: v.boite || 'Manuelle', carburant: v.carburant || 'Diesel',
-      photo, vignette: petite && `images/${petite}-mini.jpg`, lieux: lieux.length ? lieux : Object.keys(LIEUX),
-      court: v.nom.trim().split(/\s+/).pop().toUpperCase(), dessin: 'citadine'
+      photo, vignette: petite && `images/${petite}-mini.jpg`, lieux: lieux.length ? lieux : Object.keys(LIEUX)
     };
   });
-  if (!VOITURES.length) { panne('Aucune voiture disponible pour le moment. Écrivez-nous sur WhatsApp.'); VOITURES.push({ nom: '', prix: 0, lieux: ['agence'], court: '', boite: '', carburant: '', places: 5, dessin: 'citadine' }); }
-  let car = VOITURES[0];
+  if (!VOITURES.length) panne('Aucune voiture disponible pour le moment. Écrivez-nous sur WhatsApp.');
+  let car;
 
-  /* Couleurs, une ligne par voiture : fond, texte, carrosserie */
-  const STYLES = [
-    { bg: '#0b2941', fg: '#ffffff', car: '#f4f7f8' },
-    { bg: '#dfe8ea', fg: '#0b2941', car: '#14626c' },
-    { bg: '#14626c', fg: '#ffffff', car: '#f4f7f8' },
-    { bg: '#edf1f2', fg: '#14626c', car: '#12385a' },
-    { bg: '#404a53', fg: '#ffffff', car: '#1b8592' },
-    { bg: '#114250', fg: '#ffffff', car: '#b9c6cb' },
-    { bg: '#cdd6d9', fg: '#0b2941', car: '#404a53' }
-  ];
-  const N = VOITURES.length;
-  let cur = 0;
-  const idx = () => cur;
-
-  $('cars').innerHTML = VOITURES.map((v, i) => `<li><div class="carte">${v.photo ? `<img src="${esc(v.photo)}"${v.vignette ? ` srcset="${esc(v.vignette)} 400w, ${esc(v.photo)} 1600w" sizes="(max-width: 1220px) 50vw, 580px"` : ''} width="1600" height="900" loading="lazy" alt="">`
-    : `<svg viewBox="0 0 360 134" aria-hidden="true" style="--body:${STYLES[i % STYLES.length].car};--glass:var(--navy);--tyre:var(--grey)"><use href="#${v.dessin}" width="360" height="134"/></svg>`}<b>${esc(v.nom)}</b><span>${dh(v.prix)} / jour</span><button class="btn" type="button" data-car="${i}" aria-label="Réserver ${esc(v.nom)}">Réserver</button></div></li>`).join('');
-
-  /* ───────── Transition : une voiture se transforme en la suivante ─────────
-     Pour chaque photo (repère 1600 × 900), les mêmes repères dans le même ordre : roues, vitres, rétroviseur,
-     phares, logo, plaque, pare-chocs, lampadaire, muret. Sans repères, la photo change en fondu simple. */
-  const REPERES = {
-    'images/voitures/tucson-gris.jpg': [122,635,160,790,125,540,612,705,612,582,607,832,537,700,677,695,640,878,95,358,202,270,262,178,470,113,522,148,955,162,590,316,1205,320,360,305,540,338,730,432,1020,455,1275,503,1490,455,1150,615,1405,607,1405,673,1150,683,760,785,1535,735,1360,845,324,417,205,690,1420,375,750,124,66,570,1570,115,1570,452,0,466,1600,452],
-    'images/voitures/clio.jpg': [160,595,190,718,152,500,727,682,722,556,722,808,632,680,822,682,760,838,145,365,248,278,275,208,560,130,610,152,1035,165,735,322,1265,325,474,325,680,365,828,425,1120,520,1360,515,1522,480,1247,658,1468,648,1468,706,1247,720,870,790,1558,740,1390,788,410,412,262,660,1440,390,800,130,103,580,1502,25,1502,350,0,356,1600,350],
-    'images/voitures/corsa.jpg': [133,632,160,754,130,542,645,697,645,585,645,810,578,695,712,697,670,848,110,385,203,320,262,205,480,150,530,173,965,180,628,355,1205,350,395,325,580,384,742,447,1015,490,1265,528,1465,490,1138,605,1400,597,1400,665,1138,673,765,778,1512,745,1350,823,340,441,205,682,1410,400,720,145,82,600,1567,112,1567,445,0,448,1600,445],
-    'images/voitures/i10.jpg': [183,627,215,743,180,530,630,720,630,612,632,828,566,720,693,720,665,866,175,350,247,255,280,185,480,118,545,138,1000,150,650,322,1240,328,407,312,580,352,705,410,990,508,1228,498,1450,455,1115,612,1367,603,1367,670,1115,682,770,810,1498,745,1340,823,360,394,262,665,1390,395,720,108,137,580,1502,25,1502,355,0,362,1600,355],
-    'images/voitures/logan.jpg': [157,607,190,731,155,520,635,687,635,574,635,798,572,686,697,687,675,842,108,350,213,275,262,195,500,118,545,143,985,157,645,312,1232,322,405,295,580,345,735,425,1040,485,1258,497,1475,470,1143,597,1390,588,1390,652,1143,661,780,785,1512,740,1345,803,355,402,232,645,1440,390,730,115,90,560,1508,45,1508,370,0,365,1600,370],
-    'images/voitures/sandero.jpg': [184,625,210,740,183,545,652,700,652,597,650,807,583,700,720,702,675,846,157,385,262,295,290,225,480,170,555,198,955,203,645,355,1185,360,424,340,595,390,745,458,1035,510,1238,522,1422,505,1132,612,1356,604,1356,667,1132,676,785,790,1468,740,1320,805,378,441,262,668,1370,405,720,165,137,590,1485,30,1487,400,0,402,1600,400],
-    'images/voitures/c5.jpg': [147,617,180,756,147,520,687,682,687,558,687,805,593,680,777,682,710,846,103,325,213,235,225,150,500,42,600,98,1015,105,668,280,1255,285,428,260,610,292,812,350,1050,400,1285,375,1500,385,1190,552,1430,545,1430,607,1190,614,840,785,1560,710,1390,806,380,355,275,685,1460,320,780,65,82,560,1510,28,1508,350,0,352,1600,350]
-  };
-  const BORDS = [0, 0, 800, 0, 1600, 0, 0, 900, 800, 900, 1600, 900];
-  const reperes = src => REPERES[src] && [...REPERES[src], ...BORDS];
-
-  // Découpe en triangles (Delaunay) de la position moyenne des repères
-  const TRIANGLES = (() => {
-    const tous = Object.keys(REPERES).map(reperes), P = [];
-    for (let i = 0; i < tous[0].length; i += 2) P.push([0, 1].map(k => tous.reduce((s, r) => s + r[i + k], 0) / tous.length));
-    const n = P.length;
-    P.push([-9e3, -9e3], [2e4, -9e3], [800, 3e4]);
-    let T = [[n, n + 1, n + 2]];
-    for (let i = 0; i < n; i++) {
-      const [x, y] = P[i], bords = new Map();
-      T = T.filter(t => {
-        const [[ax, ay], [bx, by], [cx, cy]] = t.map(k => P[k]);
-        const d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by)), a2 = ax * ax + ay * ay, b2 = bx * bx + by * by, c2 = cx * cx + cy * cy;
-        const ux = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d, uy = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d;
-        if ((x - ux) ** 2 + (y - uy) ** 2 >= (ax - ux) ** 2 + (ay - uy) ** 2) return true;
-        for (const [p, q] of [[t[0], t[1]], [t[1], t[2]], [t[2], t[0]]]) {
-          const cle = Math.min(p, q) + '-' + Math.max(p, q);
-          bords.has(cle) ? bords.delete(cle) : bords.set(cle, [p, q]);
-        }
-        return false;
-      });
-      for (const [p, q] of bords.values()) T.push([p, q, i]);
-    }
-    return T.filter(t => t.every(k => k < n));
-  })();
-
-  const images = {};
-  const chargerPhoto = src => images[src] ||= new Promise(ok => { const im = new Image(); im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(() => ok(im), () => ok(im)); im.onerror = () => { delete images[src]; ok(null); }; im.src = src; });
-
-  // Dessine l’image en déplaçant ses repères de « de » vers « vers »
-  const deformer = (g, im, de, vers, e) => {
-    g.fillStyle = g.createPattern(im, 'no-repeat');
-    for (const t of TRIANGLES) {
-      const [ax, ay, bx, by, cx, cy] = t.flatMap(k => [de[2 * k] * e, de[2 * k + 1] * e]);
-      const [Ax, Ay, Bx, By, Cx, Cy] = t.flatMap(k => [vers[2 * k] * e, vers[2 * k + 1] * e]);
-      const d = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
-      const a = ((Bx - Ax) * (cy - ay) - (Cx - Ax) * (by - ay)) / d, c = ((Cx - Ax) * (bx - ax) - (Bx - Ax) * (cx - ax)) / d;
-      const b = ((By - Ay) * (cy - ay) - (Cy - Ay) * (by - ay)) / d, f = ((Cy - Ay) * (bx - ax) - (By - Ay) * (cx - ax)) / d;
-      g.setTransform(a, b, c, f, Ax - a * ax - c * ay, Ay - b * ax - f * ay);
-      g.beginPath();
-      // Triangle un peu agrandi pour cacher les joints
-      const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3;
-      for (const [x, y] of [[ax, ay], [bx, by], [cx, cy]]) { const l = Math.hypot(x - mx, y - my) || 1; g.lineTo(x + (x - mx) / l * 1.6, y + (y - my) / l * 1.6); }
-      g.fill();
-    }
-    g.setTransform(1, 0, 0, 1, 0, 0);
-  };
-
-  const DOUCEUR = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let affichee = null, voulue = null, enCours = false;
-  const couche = document.createElement('canvas'), toiles = new Map();
-  const hauteur = () => Math.round($('photo').clientHeight * Math.min(devicePixelRatio || 1, 1.5));
-  // Copie de la photo à la taille affichée, gardée en mémoire
-  const toile = (im, h) => {
-    let c = toiles.get(im);
-    if (!c || c.height !== h) {
-      c = document.createElement('canvas'); c.width = Math.round(h * 16 / 9); c.height = h;
-      const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; 
-      // Photo d'un autre format : on garde le centre, comme "object-fit: cover"
-      const e = Math.max(c.width / im.width, h / im.height); x.drawImage(im, (c.width - im.width * e) / 2, (h - im.height * e) / 2, im.width * e, im.height * e);
-      toiles.set(im, c);
-    }
-    return c;
-  };
-  const transformer = (A, B, de, vers, duree) => new Promise(fin => {
-    const cv = $('morph'), g = cv.getContext('2d');
-    const h = hauteur(), w = Math.round(h * 16 / 9);
-    if (!h) return fin();
-    const a = toile(A, h), b = toile(B, h), gc = couche.getContext('2d');
-    couche.width = w; couche.height = h;
-    cv.width = w; cv.height = h;
-    let t0 = null;
-    const pas = now => {
-      t0 ??= now;
-      const p = Math.min(1, (now - t0) / duree), t = p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2;
-      const milieu = de.map((v, i) => v + (vers[i] - v) * t), fondu = Math.min(1, Math.max(0, (t - .15) / .7));
-      deformer(g, a, de, milieu, w / 1600);
-      if (fondu > 0) { deformer(gc, b, vers, milieu, w / 1600); g.globalAlpha = fondu * fondu * (3 - 2 * fondu); g.drawImage(couche, 0, 0); g.globalAlpha = 1; }
-      cv.hidden = false;
-      p < 1 ? requestAnimationFrame(pas) : fin();
-    };
-    requestAnimationFrame(pas);
-  });
-  const changerPhoto = async v => {
-    voulue = v.photo;
-    if (!voulue) { affichee = null; $('morph').hidden = true; return; }
-    if (!affichee || !DOUCEUR) { affichee = voulue; $('photo').src = voulue; return; }
-    if (enCours) return;
-    enCours = true;
-    for (let tour = 0; voulue && affichee && voulue !== affichee; tour++) {
-      const but = voulue, [A, B] = await Promise.all([chargerPhoto(affichee), chargerPhoto(but)]);
-      if (voulue !== but) continue;   // un autre clic est arrivé pendant le chargement
-      const de = reperes(affichee) || reperes(but) || reperes(Object.keys(REPERES)[0]), vers = reperes(but) || de;
-      if (A && B) await transformer(A, B, de, vers, tour ? 480 : 950);
-      if (!voulue) break;
-      affichee = but;
-      $('photo').src = but;
-      await $('photo').decode?.().catch(() => {});
-    }
-    $('morph').hidden = true;
-    enCours = false;
-  };
-  // Les photos sont prêtes avant le premier clic
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); VOITURES.forEach(v => v.photo && chargerPhoto(v.photo).then(im => { const h = hauteur(); if (im && h && DOUCEUR) toile(im, h); })); } }, { rootMargin: '1200px' }).observe($('vitrine'));
-
-  const show = () => {
-    const i = idx(), st = STYLES[i % STYLES.length];
-    car = VOITURES[i];
-    $('garage').style.setProperty('--bg', car.photo ? STYLES[0].bg : st.bg);
-    $('garage').style.setProperty('--fg', car.photo ? STYLES[0].fg : st.fg);
-    $('modele').textContent = car.court;
-    $('flatCar').setAttribute('href', '#' + car.dessin);
-    $('dessin').style.setProperty('--body', st.car);
-    $('dessin').toggleAttribute('hidden', !!car.photo);
-    $('photo').hidden = !car.photo;
-    $('modele').hidden = !!car.photo;
-    changerPhoto(car);
-    $('nom').textContent = car.nom;
-    $('spec').textContent = `${car.places} places, ${car.boite.toLowerCase()}, ${car.carburant.toLowerCase()}`;
-    $('where').textContent = 'À récupérer : ' + car.lieux.map(l => LIEUX[l].nom.replace(/^./, c => c.toLowerCase())).join(', ');
-    $('prix').textContent = dh(car.prix);
-    $('reserver').setAttribute('aria-label', 'Réserver ' + car.nom);
-  };
-  const turn = d => {
-    if (!d) return;
-    cur = (cur + d + N) % N; show();
-    if (DOUCEUR) for (const id of ['nom', 'spec', 'prix']) $(id).animate([{ opacity: 0, transform: `translateX(${Math.sign(d) * 14}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
-  };
-  show();
-  if (N < 2) $('prev').hidden = $('next').hidden = true;
-
-  $('prev').addEventListener('click', () => turn(-1));
-  $('next').addEventListener('click', () => turn(1));
+  // Une carte par voiture ; les lieux sont écrits seulement si la voiture n’est pas disponible partout
+  const vue = v => v.photo ? `<img src="${esc(v.photo)}"${v.vignette ? ` srcset="${esc(v.vignette)} 400w, ${esc(v.photo)} 1600w" sizes="(max-width: 1220px) 50vw, 560px"` : ''} width="1600" height="900" loading="lazy" alt="">`
+    : '<svg viewBox="0 0 360 134" aria-hidden="true" style="--body:var(--teal);--glass:var(--navy);--tyre:var(--grey)"><use href="#citadine" width="360" height="134"/></svg>';
+  const nomLieu = l => LIEUX[l].nom.replace(/^./, c => c.toLowerCase());
+  $('cars').innerHTML = VOITURES.map((v, i) => `<li><div class="carte"><div class="vue">${vue(v)}</div><h3>${esc(v.nom)}</h3><p class="infos">${esc(`${v.places} places, ${v.boite.toLowerCase()}, ${v.carburant.toLowerCase()}`)}${v.lieux.length < Object.keys(LIEUX).length ? `<br>À récupérer : ${v.lieux.map(nomLieu).join(', ')}` : ''}</p><p class="prix"><b>${dh(v.prix)}</b> / jour</p><button class="btn" type="button" data-car="${i}" aria-label="Réserver ${esc(v.nom)}">Réserver</button></div></li>`).join('');
   $('cars').addEventListener('click', e => {
     const b = e.target.closest('[data-car]');
     if (b) reserver(VOITURES[b.dataset.car]);
   });
-  $('garage').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') turn(-1); if (e.key === 'ArrowRight') turn(1); });
-
-  // Glisser pour changer de voiture
-  let x0 = null;
-  const zone = $('vitrine');
-  zone.addEventListener('pointerdown', e => { if (!e.target.closest('button')) { x0 = e.clientX; zone.setPointerCapture(e.pointerId); } });
-  zone.addEventListener('pointerup', e => { if (x0 === null) return; const d = x0 - e.clientX; x0 = null; if (Math.abs(d) > 45) turn(Math.sign(d)); });
-  zone.addEventListener('pointercancel', () => { x0 = null; });
 
   // Les avis passent en ligne : la même série est répétée pour que la boucle ne se voie pas
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -876,7 +670,7 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
     $('detailLabel').textContent = p.detail || '';
     $('retourBox').hidden = !p.frais;
     $('retourLabel').textContent = `Je rends aussi la voiture à cet aéroport (+ ${dh(p.frais)})`;
-    $('to').min = $('from').value || $('from').min;
+    $('to').min = iso(new Date(Date.parse(($('from').value || $('from').min) + 'T12:00') + 864e5));
     $('days').textContent = n > 0 ? `${n} jour${n > 1 ? 's' : ''} × ${dh(car.prix)}${p.frais ? ` + ${dh(trajets(p) * p.frais)} (aéroport)` : ''}` : 'Choisissez vos dates';
     $('sum').textContent = n > 0 ? dh(total(p, n)) : '';
   };
@@ -888,6 +682,9 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
     car = v;
     window.umami?.track(`Réserver : ${car.nom}`.slice(0, 50));   // statistiques : aucun nom ni téléphone
     $('bookTitle').textContent = 'Réserver ' + car.nom;
+    $('bookPrix').textContent = dh(car.prix) + ' / jour';
+    $('bookPhoto').hidden = !car.photo;
+    if (car.photo) $('bookPhoto').src = car.vignette || car.photo;
     $('places').innerHTML = car.lieux.map((l, i) => `<label><input type="radio" name="place" value="${l}"${i ? '' : ' checked'}><span><span class="lieu">${LIEUX[l].nom}<small>${frais(LIEUX[l])}</small></span></span></label>`).join('');
     $('from').min = iso(new Date());
     $('detail').value = '';
@@ -897,7 +694,6 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
     refresh();
     $('book').showModal();
   };
-  $('reserver').addEventListener('click', () => reserver(VOITURES[idx()]));
 
   $('form').addEventListener('input', () => { $('err').hidden = true; refresh(); });
 
