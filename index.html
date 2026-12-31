@@ -107,7 +107,7 @@ section { padding: clamp(56px, 8vw, 104px) var(--gutter); }
 /* Les voitures */
 @property --bg { syntax: '<color>'; inherits: true; initial-value: #0b2941; }
 @property --fg { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
-#voitures { padding: 0; }
+#voitures { padding: 0; margin-top: -1px; }
 #garage { --bg: var(--navy); --fg: var(--white); position: relative; background: var(--bg); color: var(--fg); transition: --bg .8s, --fg .8s; overflow: hidden; }
 #garage h2 { position: relative; padding: 24px var(--gutter) 22px; font-size: clamp(22px, 2.4vw, 28px); }
 #vitrine { height: clamp(300px, 56svh, 620px); position: relative; touch-action: pan-y; cursor: grab; }
@@ -342,7 +342,7 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
 
 <section id="voitures">
   <div id="garage">
-    <h2>Nos voitures disponibles</h2>
+    <h2 id="titreVoitures">Nos voitures disponibles</h2>
     <div id="vitrine">
       <p class="giant" id="modele" aria-hidden="true"></p>
       <svg id="dessin" viewBox="0 0 360 134" aria-hidden="true" style="--body:var(--white);--glass:var(--navy);--tyre:var(--grey)"><use id="flatCar" width="360" height="134"/></svg>
@@ -432,12 +432,15 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
     const JANTES = [[336, 511.5, 0], [1409, 516.5, 2]];
     const lisse = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
     let k = 0, dist = 0, vite = 1500, entree = 0, avant = 0, visible = true, img = null, raf = 0;
+    // Le départ : un clic sur « Voitures » lance la voiture, puis la nuit se referme et les voitures arrivent
+    const DUREE = 2.4, ARRIVEE = 1.25;
+    let depart = null, elan = 0, nuit = 0, masque = 0;
 
     const TEL = matchMedia('(max-width: 760px), (max-width: 1100px) and (orientation: portrait)');
     const goal = () => Math.max(0, Math.min(1, stage.offsetTop / (story.offsetHeight - stage.offsetHeight))) * (PLANS.length - 1);
     const textes = () => {
       scenes.forEach((s, n) => {
-        const o = Math.max(0, Math.min(1, 1.7 - 3.4 * Math.abs(k - n)));
+        const o = Math.max(0, Math.min(1, 1.7 - 3.4 * Math.abs(k - n))) * (1 - masque);
         s.style.opacity = o;
         s.style.visibility = o ? 'visible' : 'hidden';
         s.style.transform = `translateY(${(n - k) * 60}px)`;
@@ -463,20 +466,22 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
       if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
       const i = Math.min(PLANS.length - 2, Math.floor(k)), e = lisse(0, 1, k - i);
       const [cx, z] = PLANS[i][tel].map((a, n) => a + (PLANS[i + 1][tel][n] - a) * e);
-      const base = Math.min(Math.max(w / 1920, h / 960), w * (tel ? .94 : .5) / V), sc = base * z;
+      const base = Math.min(Math.max(w / 1920, h / 960), w * (tel ? .94 : .5) / V), sc = base * z * (1 + .06 * elan);
       const solY = h - (960 - SOL) * base, haut = solY - SOL * sc, large = w / sc;
       const arrive = 1 - Math.pow(1 - entree, 3);
-      const carX = cx * w / sc - V / 2 - (1 - arrive) * (cx * w / sc + V / 2), carY = SOL - 655 * F + Math.sin(now / 130) * .7 * Math.min(1, vite / 900);
+      const q = depart ? Math.min(1, depart.t / DUREE) : 0, sortie = Math.pow(Math.max(0, (q - .36) / .64), 2.2), recule = (cx - .5) * .75 * large * lisse(0, .5, q);   // la caméra la devance, puis elle file
+      const carX = cx * w / sc - V / 2 - (1 - arrive) * (cx * w / sc + V / 2) - recule + sortie * (large * (1 - cx) + V / 2 + 500 + recule), carY = SOL - 655 * F + Math.sin(now / 130) * .7 * Math.min(1, vite / 900);
       g.setTransform(dpr * sc, 0, 0, dpr * sc, 0, dpr * haut);
-      const defile = (b, y, part, a = 1) => {
+      const defile = (b, y, part, a = 1, recul = 0) => {
         g.globalAlpha = a;
-        for (let x = -((dist * part) % b.width); x < large; x += b.width) g.drawImage(b, x, y, b.width + 1, b.height);
+        for (let x = -(((dist - recul) * part) % b.width); x < large; x += b.width) g.drawImage(b, x, y, b.width + 1, b.height);
         g.globalAlpha = 1;
       };
       if (haut > 0) { g.save(); g.translate(0, 1); g.scale(1, -Math.max(1, (haut / sc + 2) / img.ciel.height)); defile(img.ciel, 0, .035); g.restore(); }   // ciel prolongé sur les écrans hauts
       defile(img.loin, 0, .035);
       const flou = Math.min(1, vite / 1100);
       defile(img.route, 700, 1);
+      if (elan > .05) for (const n of [1, 2]) defile(img.route, 700, 1, elan / (n + 1), vite * .006 * n);   // flou de vitesse
       defile(img.muret, 568, .62);
       if (flou > .02) defile(img.muretFlou, 568, .62, flou);
       // Ombre, reflet mouillé, phares
@@ -492,6 +497,15 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
       const frein = 1 - Math.min(1, vite / 700);
       halo(carX - 40, SOL + 14, 200, 40, '255,40,25', .22 + .3 * frein);
       g.globalCompositeOperation = 'source-over';
+      if (elan > .02) {   // traînée des feux arrière
+        const long = 1100 * elan, y = carY + 245 * F, d = g.createLinearGradient(carX + 40, 0, carX + 40 - long, 0);
+        d.addColorStop(0, `rgba(255,60,35,${.75 * elan})`); d.addColorStop(1, 'rgba(255,40,25,0)');
+        g.globalCompositeOperation = 'lighter';
+        g.fillStyle = d;
+        for (const [dy, ep] of [[-9, 18], [-3, 6]]) g.fillRect(carX + 40 - long, y + dy, long, ep);
+        halo(carX + V + 260, SOL - 40, 620, 150, '255,232,196', .5 * elan);
+        g.globalCompositeOperation = 'source-over';
+      }
       g.drawImage(img.auto, carX, carY, V, 665 * F);
       for (const [x, y, n] of JANTES) {
         g.save();
@@ -507,22 +521,71 @@ form .retour input { flex: none; width: 24px; height: 24px; min-height: 0; margi
       halo(carX + 1676 * F, carY + 415 * F, 60, 60, '226,238,255', .4);
       halo(carX + 70 * F, carY + 245 * F, 90, 60, '255,40,25', .3 + .35 * frein);
       g.globalCompositeOperation = 'source-over';
+      if (nuit > .002) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = nuit; g.fillStyle = NUIT; g.fillRect(0, 0, cv.width, cv.height); g.globalAlpha = 1; }
     };
+    const NUIT = getComputedStyle(document.documentElement).getPropertyValue('--navy').trim();
+    const aller = y => scrollTo({ top: y, behavior: 'instant' });
+    // fini : on est arrivé ; sinon le visiteur a repris la main et la voiture revient
+    const arreter = fini => {
+      if (!depart) return;
+      depart = null;
+      for (const n of ['wheel', 'pointerdown', 'keydown']) removeEventListener(n, reprendre);
+      k = goal();
+      if (fini) { masque = nuit = elan = 0; vite = 0; entree = 1; location.hash = 'voitures'; }
+      else { entree = 0; vite = 1500; }
+    };
+    const reprendre = e => {
+      if (e.type !== 'wheel' && e.target.closest?.('a[href="#voitures"]')) return;   // double clic
+      if (e.type === 'wheel' && depart.t < .5) return;   // fin d’un défilement déjà lancé
+      arreter(false);
+    };
+    const avancer = dt => {
+      depart.t += dt;
+      const t = depart.t, L = document.getElementById('voitures');
+      masque = Math.max(masque, lisse(0, .45, t));
+      elan = lisse(.1, 1.3, t);
+      vite = depart.v0 + (4300 - depart.v0) * elan;
+      nuit = lisse(DUREE - .5, DUREE, t);
+      if (t < DUREE) return;
+      if (!depart.y0) {
+        depart.y0 = depart.fin;
+        const glisse = (id, dx, delay) => document.getElementById(id).animate([{ opacity: 0, transform: `translateX(${dx})` }, { opacity: 1, transform: 'none' }], { duration: 1300, delay, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)' });
+        glisse('photo', '-22%', 120);
+        glisse('titreVoitures', '-40px', 60);
+      }
+      const p = Math.min(1, (t - DUREE) / ARRIVEE), but = L.getBoundingClientRect().top + scrollY - stageHaut();
+      aller(depart.y0 + (but - depart.y0) * (1 - Math.pow(1 - p, 3)));
+      if (p === 1) arreter(true);
+    };
+    const stageHaut = () => parseFloat(getComputedStyle(stage).top) || 67;
+    document.addEventListener('click', e => {
+      const lien = e.target.closest?.('a[href="#voitures"]');
+      if (!lien || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (depart) { e.preventDefault(); return; }
+      const fin = document.getElementById('voitures').getBoundingClientRect().top + scrollY - innerHeight;   // le film remplit encore l’écran
+      if (!img || scrollY > fin + 2) return;   // déjà plus bas : défilement normal
+      e.preventDefault();
+      depart = { t: 0, v0: vite, fin: Math.max(0, fin) };
+      for (const n of ['wheel', 'pointerdown', 'keydown']) addEventListener(n, reprendre, { passive: true });
+      if (!raf) { avant = 0; raf = requestAnimationFrame(run); }
+    });
     const run = now => {
       raf = 0;
-      const dt = Math.min(.05, (now - (avant || now)) / 1000), but = goal(), k0 = k;
+      const reel = (now - (avant || now)) / 1000, dt = Math.min(.05, reel), but = goal(), k0 = k;
       avant = now;
       k = Math.abs(but - k) < .001 ? but : k + (but - k) * (1 - Math.exp(-dt * 7));
+      if (depart) avancer(Math.min(.4, reel));   // même durée sur un téléphone lent
+      else if (masque || nuit || elan) { const f = Math.exp(-dt * 5); [masque, nuit, elan] = [masque, nuit, elan].map(x => x < .004 ? 0 : x * f); }
       textes();
       if (img) {
-        const elan = dt ? Math.abs(k - k0) / dt : 0, cible = (1500 + Math.min(1300, elan * 2200)) * (1 - lisse(1.4, 1.97, k));
-        vite += (cible - vite) * (1 - Math.exp(-dt * 3));
+        const allure = dt ? Math.abs(k - k0) / dt : 0, cible = (1500 + Math.min(1300, allure * 2200)) * (1 - lisse(1.4, 1.97, k));
+        if (!depart) vite += (cible - vite) * (1 - Math.exp(-dt * 3));
         if (vite < 2) vite = 0;
         dist += vite * dt;
         entree = Math.min(1, entree + dt / 2);
         dessiner(now);
       }
-      if (visible) raf = requestAnimationFrame(run);
+      if (visible || depart) raf = requestAnimationFrame(run);
     };
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
