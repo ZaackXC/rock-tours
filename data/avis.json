@@ -1,0 +1,9 @@
+{
+  "note": 5,
+  "nombre": 45,
+  "avis": [
+    { "nom": "Faical L.", "texte": "Mieux que les locations à l’aéroport, il vient vous chercher avec une pancarte et vous re-dépose à l’aéroport pour le retour." },
+    { "nom": "Oualid M.", "texte": "Agence sérieuse et arrangeante. Les véhicules sont en excellent état […]" },
+    { "nom": "Hind M.", "texte": "Voiture très propre et qui ne consomme pas beaucoup. Je recommande vivement." }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "voitures": [
+    { "nom": "Hyundai Tucson", "prix": 500, "photo": "images/voitures/tucson-gris.jpg", "places": 5, "boite": "Automatique", "carburant": "Diesel", "lieux": ["rabat", "casa", "agence"], "visible": true },
+    { "nom": "Renault Clio 5 restylée", "prix": 300, "photo": "images/voitures/clio.jpg", "places": 5, "boite": "Manuelle", "carburant": "Diesel", "lieux": ["rabat", "casa", "agence"], "visible": true },
+    { "nom": "Opel Corsa", "prix": 300, "photo": "images/voitures/corsa.jpg", "places": 5, "boite": "Manuelle", "carburant": "Diesel", "lieux": ["rabat", "casa", "agence"], "visible": true },
+    { "nom": "Hyundai i10", "prix": 250, "photo": "images/voitures/i10.jpg", "places": 5, "boite": "Automatique", "carburant": "Essence", "lieux": ["rabat", "casa", "agence"], "visible": true },
+    { "nom": "Dacia Logan", "prix": 250, "photo": "images/voitures/logan.jpg", "places": 5, "boite": "Manuelle", "carburant": "Diesel", "lieux": ["rabat", "casa", "agence"], "visible": true },
+    { "nom": "Dacia Sandero", "prix": 250, "photo": "images/voitures/sandero.jpg", "places": 5, "boite": "Manuelle", "carburant": "Diesel", "lieux": ["rabat", "casa", "agence"], "visible": true },
+    { "nom": "Citroën C5 Aircross", "prix": 500, "photo": "images/voitures/c5.jpg", "places": 5, "boite": "Automatique", "carburant": "Diesel", "lieux": ["rabat", "casa", "agence"], "visible": true }
+  ]
+}

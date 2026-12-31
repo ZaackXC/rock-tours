@@ -1,0 +1,15 @@
+{
+  "prix_rabat": 150,
+  "prix_casa": 600,
+  "telephone": "06 61 10 34 05",
+  "whatsapp": "06 61 10 34 05",
+  "email": "",
+  "adresse": "896 Hay El Manzah, Rabat 10050",
+  "horaires": [
+    { "jour": "Lundi", "heures": "10:00 à 18:00" },
+    { "jour": "Mardi au jeudi", "heures": "09:30 à 18:00" },
+    { "jour": "Vendredi", "heures": "14:00 à 18:00" },
+    { "jour": "Samedi", "heures": "10:00 à 16:00" },
+    { "jour": "Dimanche", "heures": "Fermé" }
+  ]
+}
