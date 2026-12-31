@@ -1,0 +1,210 @@
+# Administration du site Rock Tours (Pages CMS)
+media:
+  - name: photos
+    label: Photos des voitures
+    input: images/voitures
+    output: images/voitures
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+
+content:
+  - name: voitures
+    label: Voitures et prix
+    type: file
+    path: data/voitures.json
+    operations: false
+    fields:
+      - name: voitures
+        label: Voitures
+        description: "Ouvrez une voiture pour la modifier. **Add item** ajoute une voiture en bas de la liste. Cliquez sur **Save** pour finir."
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{fields.nom} : {fields.prix} DH / jour"
+        fields:
+          - name: nom
+            label: Nom de la voiture
+            type: string
+            required: true
+            options: { maxlength: 40 }
+          - name: prix
+            label: Prix par jour (DH)
+            description: "Seulement le nombre, par exemple 300."
+            type: number
+            required: true
+            options: { min: 1 }
+          - name: photo
+            label: Photo
+            description: "Une photo horizontale, avec toute la voiture au milieu. 5 Mo maximum."
+            type: image
+            required: true
+            options:
+              media: photos
+          - name: places
+            label: Nombre de places
+            type: number
+            required: true
+            default: 5
+            options: { min: 1, max: 20 }
+          - name: boite
+            label: Boîte de vitesses
+            type: select
+            required: true
+            default: Manuelle
+            options:
+              values: [Manuelle, Automatique]
+          - name: carburant
+            label: Carburant
+            type: select
+            required: true
+            default: Diesel
+            options:
+              values: [Diesel, Essence, Hybride, Électrique]
+          - name: lieux
+            label: Où le client peut la récupérer
+            type: select
+            required: true
+            default: [rabat, casa, agence]
+            options:
+              multiple: true
+              values:
+                - { value: rabat, label: Aéroport de Rabat }
+                - { value: casa, label: Aéroport de Casablanca }
+                - { value: agence, label: Agence à Rabat }
+          - name: visible
+            label: Afficher sur le site
+            description: "Désactivez pour cacher la voiture sans la supprimer."
+            type: boolean
+            default: true
+
+  - name: agence
+    label: Aéroports, contact et horaires
+    type: file
+    path: data/agence.json
+    operations: false
+    fields:
+      - name: prix_rabat
+        label: Livraison aéroport de Rabat (DH, un trajet)
+        type: number
+        required: true
+        options: { min: 0 }
+      - name: prix_casa
+        label: Livraison aéroport de Casablanca (DH, un trajet)
+        type: number
+        required: true
+        options: { min: 0 }
+      - name: telephone
+        label: Téléphone
+        type: string
+        required: true
+      - name: whatsapp
+        label: Numéro WhatsApp
+        description: "Les réservations arrivent sur ce numéro. Vérifiez-le bien."
+        type: string
+        required: true
+        pattern:
+          regex: "^[+0-9 ]{9,20}$"
+          message: "Écrivez seulement le numéro, par exemple 06 61 10 34 05."
+      - name: email
+        label: E-mail (facultatif)
+        type: string
+      - name: adresse
+        label: Adresse
+        type: string
+        required: true
+      - name: horaires
+        label: Horaires
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.jour} : {fields.heures}"
+        fields:
+          - name: jour
+            label: Jour
+            type: string
+            required: true
+          - name: heures
+            label: Heures
+            description: "Par exemple 10:00 à 18:00, ou Fermé."
+            type: string
+            required: true
+
+  - name: textes
+    label: Textes de la page
+    type: file
+    path: data/textes.json
+    operations: false
+    fields:
+      - name: accueil_titre
+        label: Grand titre
+        type: string
+        required: true
+        options: { maxlength: 45 }
+      - name: accueil_texte
+        label: Texte sous le grand titre
+        type: text
+        required: true
+        options: { maxlength: 110 }
+      - name: livraison_titre
+        label: Titre de la livraison
+        type: string
+        required: true
+        options: { maxlength: 35 }
+      - name: livraison_texte
+        label: Texte de la livraison
+        type: text
+        required: true
+        options: { maxlength: 110 }
+      - name: agence_titre
+        label: Titre de l’agence
+        type: string
+        required: true
+        options: { maxlength: 35 }
+      - name: agence_texte
+        label: Texte de l’agence
+        type: text
+        required: true
+        options: { maxlength: 120 }
+
+  - name: avis
+    label: Avis Google
+    type: file
+    path: data/avis.json
+    operations: false
+    fields:
+      - name: note
+        label: Note Google (sur 5)
+        type: number
+        required: true
+        options: { min: 1, max: 5 }
+      - name: nombre
+        label: Nombre d’avis Google
+        type: number
+        required: true
+        options: { min: 1 }
+      - name: avis
+        label: Avis affichés
+        description: "Copiez seulement de vrais avis de votre page Google."
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{fields.nom}"
+        fields:
+          - name: nom
+            label: Prénom du client
+            type: string
+            required: true
+          - name: texte
+            label: Avis
+            type: text
+            required: true
+
+settings:
+  content:
+    merge: true
